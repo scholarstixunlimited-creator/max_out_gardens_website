@@ -52,6 +52,24 @@
       --transition: 0.45s cubic-bezier(0.23, 1, 0.32, 1);
       --transition-fast: 0.25s cubic-bezier(0.23, 1, 0.32, 1);
     }
+    body {
+      overflow-x: hidden;
+      width: 100%;
+      position: relative;
+    }
+    /* Ensure iframes don't overflow */
+    iframe, .map-wrapper iframe {
+      max-width: 100%;
+      width: 100% !important;
+      height: auto;
+      min-height: 200px;
+    }
+    /* Fix container padding on mobile */
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 1rem;
+      }
+    }
 
     /* =============================================
        RESET & BASE
@@ -1610,6 +1628,7 @@
       .contact-form { padding: 2rem 1.5rem; }
       .clients-testimonial { padding: 2rem 1.5rem; }
     }
+    
   </style>
 </head>
 <body>
@@ -1764,9 +1783,9 @@
         <div class="about-visual reveal-left">
           <div class="about-card-main">
             <!-- Background image -->
-            <img src="C:\Users\Admin\Desktop\Scholarstix Webites Temps\Scholarstix_Web_Demo_Landscaping_Horticulture\Maxed-Out Gardens Hero Photo.png" alt="Max Out Gardens team designing a garden" style="position: absolute; width: 100%; height: 100%; object-fit: cover;">
+            <img src="hero.png" alt="Max Out Gardens team designing a garden" style="position: absolute; width: 100%; height: 100%; object-fit: cover;top: 0; left: 0;">
             <!-- Dark overlay for text contrast -->
-            <div style="position: absolute; inset: 0; background: rgba(22,46,30,0.5);"></div>
+            <div style="position: absolute; inset: 0; background: rgba(22,46,30,0.5); z-index: 1;"></div>
           </div>
           <!-- Floating accent cards -->
           <div class="about-accent">
@@ -2275,12 +2294,12 @@
           </div>
 
           <!-- Map Embed -->
-          <div class="map-wrapper reveal delay-4">
+          <div class="map-wrapper reveal delay-4" style="margin-top: 2rem; border-radius: var(--radius-md); overflow: hidden;">
             <iframe 
               src="https://www.google.com/maps/embed?pb=!4v1779095811475!6m8!1m7!1sUy8uQTrK-ndL-GH-vRxcxg!2m2!1d-33.95020709042215!2d18.47537297265929!3f302.72705480851477!4f-3.1360227233878106!5f0.7820865974627469" width="600" height="450" style="border:0;" 
+              style="width: 100%; height: 250px; border:0;"
               allowfullscreen="" 
-              loading="lazy" 
-              referrerpolicy="no-referrer-when-downgrade">
+              loading="lazy">
             </iframe>
           </div>
         </div>
