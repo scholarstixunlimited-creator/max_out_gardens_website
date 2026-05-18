@@ -52,7 +52,11 @@
       --transition: 0.45s cubic-bezier(0.23, 1, 0.32, 1);
       --transition-fast: 0.25s cubic-bezier(0.23, 1, 0.32, 1);
     }
-    body {
+    html, body {
+      font-family: var(--font-body);
+      color: var(--text-body);
+      background: var(--warm-white);
+      -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
       width: 100%;
       position: relative;
@@ -67,24 +71,70 @@
     /* Fix container padding on mobile */
     @media (max-width: 640px) {
       .container {
-        padding: 0 1rem;
+        padding: 0 1rem !important;
+        overflow-x: hidden;
+      }
+      #hero {
+        min-height: 100svh;
+      }
+      .hero-content {
+        padding: 0 0 5rem;
+      }
+      .hero-actions {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .hero-botanical svg {
+        transform: scale(0.6);
+        transform-origin: top left;
+      }
+      .clients-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .clients-grid .client-badge:last-child {
+        grid-column: 1 / -1;
+        max-width: 260px;
+        margin: 0 auto;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-bottom {
+        flex-direction: column;
+        gap: 0.5rem;
+        text-align: center;
+      }
+      .plans-grid {
+        max-width: 100%;
+      }
+      .why-visual {
+        grid-template-columns: 1fr;
+      }
+      .why-stat-card:nth-child(2) {
+        grid-column: 1;
+        grid-row: auto;
+      }
+      .contact-form {
+        padding: 2rem 1.5rem;
+      }
+      .clients-testimonial {
+        padding: 2rem 1.5rem;
       }
     }
 
+    .hamburger {
+      z-index: 1001;
+    }
+    
     /* =============================================
        RESET & BASE
     ============================================= */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     html { scroll-behavior: smooth; font-size: 16px; }
-
-    body {
-      font-family: var(--font-body);
-      color: var(--text-body);
-      background: var(--warm-white);
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
 
     img { max-width: 100%; display: block; }
     a { color: inherit; text-decoration: none; }
@@ -2294,10 +2344,10 @@
           </div>
 
           <!-- Map Embed -->
-          <div class="map-wrapper reveal delay-4" style="margin-top: 2rem; border-radius: var(--radius-md); overflow: hidden;">
+          <div class="map-wrapper reveal delay-4" style="margin-top: 2rem; border-radius: var(--radius-md); overflow: hidden; width: 100%;">
             <iframe 
-              src="https://www.google.com/maps/embed?pb=!4v1779095811475!6m8!1m7!1sUy8uQTrK-ndL-GH-vRxcxg!2m2!1d-33.95020709042215!2d18.47537297265929!3f302.72705480851477!4f-3.1360227233878106!5f0.7820865974627469" width="600" height="450" style="border:0;" 
-              style="width: 100%; height: 250px; border:0;"
+              src="https://www.google.com/maps/embed?pb=!4v1779095811475!6m8!1m7!1sUy8uQTrK-ndL-GH-vRxcxg!2m2!1d-33.95020709042215!2d18.47537297265929!3f302.72705480851477!4f-3.1360227233878106!5f0.7820865974627469" 
+              style="width: 100%; height: 250px; border: 0; display: block;"
               allowfullscreen="" 
               loading="lazy">
             </iframe>
